@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useChatStore } from '@/stores/chat'
 import { useAuthStore } from '@/stores/auth'
 import { apiClient } from '@/lib/axios'
+import { API_ROUTES } from '@/constants'
 import type { AuthResponse, ChannelMember, ChannelWithMembership, PaginatedResponse } from '@/types'
 
 const POLL_INTERVAL = 2000
@@ -35,7 +36,7 @@ export function useRandomMatch(): RandomMatchHook {
     cancelledRef.current = true
     stopPolling()
     if (userId) {
-      fetch('/api/match/cancel', {
+      fetch(API_ROUTES.MATCH.CANCEL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: userId }),
@@ -67,7 +68,7 @@ export function useRandomMatch(): RandomMatchHook {
         try {
           // 1. Create anonymous user
           const externalUserId = crypto.randomUUID()
-          const { data: authData } = await apiClient.post<AuthResponse>('/auth/connect', {
+          const { data: authData } = await apiClient.post<AuthResponse>(API_ROUTES.AUTH.CONNECT, {
             user_id: externalUserId,
             first_name: firstName,
             last_name: lastName,
@@ -87,7 +88,7 @@ export function useRandomMatch(): RandomMatchHook {
             pollingInProgress = true
 
             try {
-              const res = await fetch('/api/match/find', {
+              const res = await fetch(API_ROUTES.MATCH.FIND, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -108,11 +109,11 @@ export function useRandomMatch(): RandomMatchHook {
 
                 // Fetch channel details and partner info
                 const { data: channelData } = await apiClient.get<ChannelWithMembership>(
-                  `/chat/channels/${data.channelId}`,
+                  API_ROUTES.CHAT.CHANNEL(data.channelId),
                 )
 
                 const { data: members } = await apiClient.get<PaginatedResponse<ChannelMember>>(
-                  `/chat/channels/${data.channelId}/members`,
+                  API_ROUTES.CHAT.MEMBERS(data.channelId),
                 )
 
                 const partner = members.data?.find((m) => m.user_id !== myUserId)

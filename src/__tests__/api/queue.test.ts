@@ -8,13 +8,13 @@ const mockFetch = jest.fn()
 global.fetch = mockFetch
 
 // We need to re-import for each test to get fresh module state
-let findMatch: typeof import('@/app/api/match/queue').findMatch
-let cancelMatch: typeof import('@/app/api/match/queue').cancelMatch
+let findMatch: typeof import('@/app/api/v1/match/queue').findMatch
+let cancelMatch: typeof import('@/app/api/v1/match/queue').cancelMatch
 
 beforeEach(async () => {
   jest.resetModules()
   mockFetch.mockReset()
-  const mod = await import('@/app/api/match/queue')
+  const mod = await import('@/app/api/v1/match/queue')
   findMatch = mod.findMatch
   cancelMatch = mod.cancelMatch
 })

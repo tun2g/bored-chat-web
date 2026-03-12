@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect, type KeyboardEvent } from 'react'
 import { chatWs } from '@/lib/websocket'
-import { useSendMessage } from '@/api/chat'
+import { useSendMessage } from '@/hooks/apis/chat'
 import { useChatStore } from '@/stores/chat'
 
 export function MessageInput() {

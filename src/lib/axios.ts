@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { useAuthStore } from '@/stores/auth'
+import { API_ROUTES } from '@/constants'
 
 const API_KEY = process.env.NEXT_PUBLIC_API_KEY || ''
 
@@ -30,7 +31,7 @@ apiClient.interceptors.response.use(
       const refreshToken = useAuthStore.getState().refreshToken
       if (refreshToken) {
         try {
-          const { data } = await axios.post('/api/v1/auth/refresh', {
+          const { data } = await axios.post(API_ROUTES.AUTH.REFRESH, {
             refresh_token: refreshToken,
           })
           useAuthStore.getState().setTokens(data.access_token, data.refresh_token)

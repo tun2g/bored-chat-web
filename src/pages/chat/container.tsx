@@ -4,7 +4,8 @@ import { useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { useChatStore } from '@/stores/chat'
 import { useAuthStore } from '@/stores/auth'
-import { useLeaveChannel } from '@/api/chat'
+import { ROUTES } from '@/constants'
+import { useLeaveChannel } from '@/hooks/apis/chat'
 import { ChatContent } from './content'
 
 export function ChatContainer() {
@@ -18,7 +19,7 @@ export function ChatContainer() {
 
   useEffect(() => {
     if (!activeChannel && status !== 'ended') {
-      router.push('/')
+      router.push(ROUTES.HOME)
     }
   }, [activeChannel, status, router])
 
@@ -35,7 +36,7 @@ export function ChatContainer() {
   const handleNewChat = useCallback(() => {
     reset()
     logout()
-    router.push('/')
+    router.push(ROUTES.HOME)
   }, [reset, logout, router])
 
   return (
